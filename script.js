@@ -70,3 +70,25 @@ export function saudacao() {
 }import { nome, saudacao } from "./dados.js";export default function somar(a, b) {
     return a + b;
 }import somar from "./somar.js";
+
+let perguntaAtual = 0;
+let acertos = 0;
+
+function finalizarJogo() {
+    document.getElementById("resultado").style.display = "block";
+
+    document.getElementById("pontuacao").textContent =
+        `Você acertou ${acertos} perguntas!`;
+}
+
+function reiniciarJogo() {
+    perguntaAtual = 0;
+    acertos = 0;
+
+    document.getElementById("resultado").style.display = "none";
+
+    mostrarPergunta();
+}
+
+document.getElementById("jogarNovamente")
+    .addEventListener("click", reiniciarJogo);
