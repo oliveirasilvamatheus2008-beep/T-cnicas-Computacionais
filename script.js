@@ -90,5 +90,110 @@ function reiniciarJogo() {
     mostrarPergunta();
 }
 
+const mensagem = document.getElementById("mensagem");
+
+mensagem.textContent = "Você está no caminho certo!";
+
+const numero = 3;
+
+const romanos = ["I", "II", "III", "IV", "V"];
+
+console.log("Pergunta " + romanos[numero - 1]);
+
+export const perguntas = {
+    inicio: {
+        texto: "Você chegou a uma floresta misteriosa. Qual caminho deseja seguir?",
+        alternativas: [
+            {
+                texto: "Entrar na caverna",
+                proxima: "caverna"
+            },
+            {
+                texto: "Seguir pelo rio",
+                proxima: "rio"
+            }
+        ]
+    },
+
+    caverna: {
+        texto: "Você encontrou um tesouro! O que deseja fazer?",
+        alternativas: [
+            {
+                texto: "Guardar o tesouro",
+                proxima: "finalTesouro"
+            },
+            {
+                texto: "Compartilhar com alguém",
+                proxima: "finalAliado"
+            }
+        ]
+    },
+
+    rio: {
+        texto: "Você encontrou uma vila escondida! O que deseja fazer?",
+        alternativas: [
+            {
+                texto: "Explorar a vila",
+                proxima: "finalConhecimento"
+            },
+            {
+                texto: "Ajudar os moradores",
+                proxima: "finalHeroi"
+            }
+        ]
+    },
+
+    finalTesouro: {
+        texto: "Você ficou com o tesouro e terminou sua aventura!",
+        alternativas: []
+    },
+
+    finalAliado: {
+        texto: "Você compartilhou o tesouro e ganhou um grande amigo!",
+        alternativas: []
+    },
+
+    finalConhecimento: {
+        texto: "Você descobriu os segredos da vila!",
+        alternativas: []
+    },
+
+    finalHeroi: {
+        texto: "Você ajudou os moradores e se tornou um herói!",
+        alternativas: []
+    }
+};
+
+import { perguntas } from "./perguntas.js";
+
+let etapaAtual = "inicio";
+
+function mostrarPergunta() {
+    const pergunta = perguntas[etapaAtual];
+
+    document.getElementById("pergunta").textContent =
+        pergunta.texto;
+
+    const alternativas =
+        document.getElementById("alternativas");
+
+    alternativas.innerHTML = "";
+
+    pergunta.alternativas.forEach((alternativa) => {
+        const botao = document.createElement("button");
+
+        botao.textContent = alternativa.texto;
+
+        botao.addEventListener("click", () => {
+            etapaAtual = alternativa.proxima;
+            mostrarPergunta();
+        });
+
+        alternativas.appendChild(botao);
+    });
+}
+
+mostrarPergunta();
+
 document.getElementById("jogarNovamente")
     .addEventListener("click", reiniciarJogo);
