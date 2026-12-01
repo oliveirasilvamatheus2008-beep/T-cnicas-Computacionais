@@ -195,5 +195,44 @@ function mostrarPergunta() {
 
 mostrarPergunta();
 
+import { perguntas } from "./perguntas.js";
+
+const botaoEntrar = document.getElementById("entrar");
+
+botaoEntrar.addEventListener("click", () => {
+
+    document.getElementById("telaInicial").style.display = "none";
+
+    document.getElementById("jogo").style.display = "block";
+
+    mostrarPergunta();
+});
+
+let etapaAtual = "inicio";
+
+function mostrarPergunta() {
+    const pergunta = perguntas[etapaAtual];
+
+    document.getElementById("pergunta").textContent =
+        pergunta.texto;
+
+    const alternativas = document.getElementById("alternativas");
+
+    alternativas.innerHTML = "";
+
+    pergunta.alternativas.forEach((alternativa) => {
+        const botao = document.createElement("button");
+
+        botao.textContent = alternativa.texto;
+
+        botao.addEventListener("click", () => {
+            etapaAtual = alternativa.proxima;
+            mostrarPergunta();
+        });
+
+        alternativas.appendChild(botao);
+    });
+}
+
 document.getElementById("jogarNovamente")
     .addEventListener("click", reiniciarJogo);
