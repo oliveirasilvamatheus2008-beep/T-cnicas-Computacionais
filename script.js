@@ -63,3 +63,10 @@ console.log(perguntas);
 const pontos = calcularPontos(3);
 
 console.log("Sua pontuação:", pontos);
+export const nome = "Maria"
+
+export function saudacao() {
+    return "Olá!";
+}import { nome, saudacao } from "./dados.js";export default function somar(a, b) {
+    return a + b;
+}import somar from "./somar.js";
